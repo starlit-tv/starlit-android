@@ -1,3 +1,11 @@
+## Starlit 2.0.0
+
+### Android
+
+- Independent Android phone and tablet release repository and update channel.
+- Preserve the existing Android package identity and signing certificate to support in-place upgrades.
+- Keep Full and Play Store distributions, account synchronization, profiles, downloads and existing translations.
+
 ## Starlit 1.34.0
 
 ### Windows playback and sharing
