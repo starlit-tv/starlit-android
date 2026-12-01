@@ -6,6 +6,7 @@ import { extractVersionNotes } from './release-notes.mjs';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const versionFile = resolve(root, 'androidApp/Configuration/Version.properties');
+const iosVersionFile = resolve(root, 'iosApp/Configuration/Version.xcconfig');
 const notesFile = resolve(root, 'docs/RELEASE-NOTES.md');
 
 export function versionParts(raw) {
@@ -43,6 +44,19 @@ export function compareVersions(a, b) {
     if (left[i] !== right[i]) return left[i] > right[i] ? 1 : -1;
   }
   return 0;
+}
+
+export function validateIosVersion(contents, expected) {
+  const values = contents.replace(/\r/g, '').split('\n');
+  const get = key => {
+    const matches = values.filter(line => line.split('=')[0].trim() === key);
+    if (matches.length !== 1) throw new Error('Expected one iOS ' + key);
+    return matches[0].slice(matches[0].indexOf('=') + 1).trim();
+  };
+  if (get('MARKETING_VERSION') !== expected.version ||
+      get('CURRENT_PROJECT_VERSION') !== String(expected.code)) {
+    throw new Error('iOS marketing version and build code must match Android');
+  }
 }
 
 export function validateRelease({ properties, notes, tag, existingTags = [] }) {
@@ -86,6 +100,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       tag: argument,
       existingTags: tags,
     });
+    validateIosVersion(readFileSync(iosVersionFile, 'utf8'), result);
     console.log(`Verified Starlit v${result.version} (Android VERSION_CODE=${result.code})`);
   } else {
     throw new Error('Usage: node .github/release-policy.mjs next major|minor|patch | verify vMAJOR.MINOR.PATCH');

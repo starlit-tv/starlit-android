@@ -1,4 +1,4 @@
-name: Android source and localization
+name: Mobile source and localization
 on:
   pull_request:
   push:
@@ -19,6 +19,9 @@ jobs:
       - run: node .github/security-check.mjs
       - run: node --test .github/release-policy.test.mjs .github/release-notes.test.mjs .github/tracking-provider-config.test.mjs
       - run: python3 scripts/check_localizations.py
+      - run: python3 scripts/check_ios_localizations.py
+      - name: Verify mobile version alignment
+        run: node .github/release-policy.mjs verify "v$(sed -n 's/^VERSION_NAME=//p' androidApp/Configuration/Version.properties | tr -d '\r')"
       - name: Check translations and new UI text
         env:
           BASE_REF: ${{ github.event.pull_request.base.sha || github.event.before || '' }}

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { versionCode, versionParts, nextVersion, compareVersions, validateRelease } from './release-policy.mjs';
+import { versionCode, versionParts, nextVersion, compareVersions, validateRelease, validateIosVersion } from './release-policy.mjs';
 
 const notes = '## Starlit 1.1.0\n\n### Improvements\n\n- More reliable account synchronization.\n\n## Starlit 1.0.48\n\n- Previous release.\n';
 const properties = 'VERSION_NAME=1.1.0\nVERSION_CODE=10100\n';
@@ -39,4 +39,11 @@ test('release checks enforce tag, version code, notes and increasing version', (
 test('Android 2.0.0 advances the legacy build code', () => {
   assert.equal(versionCode('2.0.0'), 20000);
   assert.ok(versionCode('2.0.0') > versionCode('1.34.0'));
+});
+
+test('mobile versions must match across Android and iOS', () => {
+  const expected = { version: '2.0.0', code: 20000 };
+  validateIosVersion('MARKETING_VERSION=2.0.0\nCURRENT_PROJECT_VERSION=20000\n', expected);
+  assert.throws(() => validateIosVersion('MARKETING_VERSION=2.0.0\nCURRENT_PROJECT_VERSION=138\n', expected), /must match/);
+  assert.throws(() => validateIosVersion('MARKETING_VERSION=2.0.0\n', expected), /Expected one/);
 });

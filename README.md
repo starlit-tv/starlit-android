@@ -1,44 +1,53 @@
-# Starlit for Android
+# Starlit Mobile
 
-Independent Android phone and tablet client for Starlit, based on
-[Nuvio](https://github.com/NuvioMedia/NuvioDesktop). Starlit is not an official
+Independent Android and iOS client for Starlit, based on
+[Nuvio](https://github.com/NuvioMedia/NuvioMobile). Starlit is not an official
 Nuvio release.
 
-- [Android releases](https://github.com/starlit-tv/starlit-android/releases)
+- [Mobile releases](https://github.com/starlit-tv/starlit-mobile/releases)
+- [Android build and installation](docs/ANDROID.md)
+- [iOS build and packaging](docs/IOS.md)
 - [Release notes](docs/RELEASE-NOTES.md)
 - [Tracking provider configuration](docs/TRACKING-PROVIDERS.md)
 - [Localization](docs/LOCALIZATION.md)
 
 ## Install and update
 
-Choose the APK for your device architecture from the latest verified Android
+Choose the APK for your device architecture from a published, verified Android
 release (most current phones use arm64-v8a). Existing GitHub-distributed
 Starlit 1.x installations use the same package ID, com.starlit.app. Install
 the matching signed APK over the existing app to migrate to the independent
 2.x release channel; do not uninstall or clear your data. The Full variant
 checks this repository for subsequent updates. Store builds continue to use
-their distribution channel.
+their distribution channel. The original shared 1.x release feed remains
+available; it is not automatically redirected to the mobile-only feed.
+
+The iOS client uses the existing Xcode project and Apple distribution
+mechanisms. An unsigned IPA must be signed before installation; the Android
+in-app updater does not install iOS updates.
 
 ## Build from source
 
-Use JDK 21, Android SDK platform 37.0 and build-tools 36.0.0. From the repository
-root, build either distribution individually:
+Android: JDK 21, Android SDK platform 37.0 and build-tools 36.0.0. From the
+repository root, build either distribution individually:
 
     ./gradlew :androidApp:assembleFullDebug :composeApp:testAndroidHostTest -Pnuvio.android.distribution=full
     ./gradlew :androidApp:assemblePlaystoreDebug :composeApp:testAndroidHostTest -Pnuvio.android.distribution=playstore
 
-The Compose module contains the shared source needed by Android. This snapshot
-does not build desktop, iOS, Android TV, Samsung Tizen or LG webOS. Their
-independent release migration is separate. Shared logic should be synchronized
-until it is moved to an explicitly versioned shared module.
+For iOS, use a supported macOS/Xcode environment and the steps in
+[the iOS build guide](docs/IOS.md).
+
+The Compose module contains the shared mobile source. Desktop, Android TV,
+Samsung Tizen and LG webOS packaging are outside this repository.
 
 ## Maintainers
 
-The version file is androidApp/Configuration/Version.properties. The release
-workflow validates the version and change notes, builds all four APK
-architectures, signs with the existing Android release key, verifies the
-signing certificate against the previously published APK, checks the package
-identity and version, and publishes SHA-256 checksums.
+The Android and iOS version files are androidApp/Configuration/Version.properties
+and iosApp/Configuration/Version.xcconfig. Keep their versions and build numbers
+in sync. The Android release workflow validates the version and change notes,
+builds all four APK architectures, signs with the existing Android release key,
+verifies its certificate against the previously published APK, checks the
+package identity and version, and publishes SHA-256 checksums.
 
 Configure the existing protected signing and account-server release
 credentials in the repository's Actions secrets. Never commit credentials

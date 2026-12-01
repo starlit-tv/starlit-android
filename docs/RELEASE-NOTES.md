@@ -1,10 +1,11 @@
 ## Starlit 2.0.0
 
-### Android
+### Mobile
 
-- Independent Android phone and tablet release repository and update channel.
+- Independent mobile repository and Android update channel for phones and tablets.
 - Preserve the existing Android package identity and signing certificate to support in-place upgrades.
 - Keep Full and Play Store distributions, account synchronization, profiles, downloads and existing translations.
+- Consolidate the existing iOS source and native build tooling in the mobile repository.
 
 ## Starlit 1.34.0
 

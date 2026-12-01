@@ -11,7 +11,7 @@ actual object AppUpdaterPlatform {
 
     actual val releaseSource: AppUpdateReleaseSource = AppUpdateReleaseSource(
         owner = "starlit-tv",
-        repo = "starlit-android",
+        repo = "starlit-mobile",
         fallbackRepositories = emptyList(),
         userAgent = "Starlit-Android",
     )
