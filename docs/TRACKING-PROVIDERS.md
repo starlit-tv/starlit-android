@@ -36,7 +36,7 @@ stores each account's access and refresh tokens per local profile. Existing
 AUTH V1 sessions may need to reconnect to authorize the new V2 application.
 This allocation does not waive Simkl's separate commercial licensing terms.
 
-The Windows, Android, Android TV and Linux release jobs fail early when an ID
+The Android release job fail early when an ID
 is missing or malformed. A passing preflight checks only basic configuration:
 it does **not** verify provider approval, authorization, or sync functionality.
 `TRAKT_REDIRECT_URI` must stay empty until its HTTPS callback is hosted and
@@ -45,11 +45,11 @@ available without it.
 
 ## Acceptance before closing the provider-connection issue
 
-On an actual Windows release installer, independently connect all three
+On an actual Android release build, independently connect all three
 providers, check that each changes to Connected, disconnect and reconnect,
 verify account-specific library/watchlist or history refresh, and verify
 token expiry/refresh and revocation. Confirm that connecting a provider does
 not change a previously selected local Library source. Repeat any
-platform-specific auth flow acceptance before claiming mobile/TV support.
+platform-specific auth flow acceptance before claiming support.
 Do not print authorization codes, tokens, account identifiers, or client
 credential values in public CI logs or issue comments.

@@ -1,0 +1,40 @@
+name: Mobile source and localization
+on:
+  pull_request:
+  push:
+    branches: [Dev]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: node .github/security-check.mjs
+      - run: node --test .github/release-policy.test.mjs .github/release-notes.test.mjs .github/tracking-provider-config.test.mjs
+      - run: python3 scripts/check_localizations.py
+      - run: python3 scripts/check_ios_localizations.py
+      - name: Verify mobile version alignment
+        run: node .github/release-policy.mjs verify "v$(sed -n 's/^VERSION_NAME=//p' androidApp/Configuration/Version.properties | tr -d '\r')"
+      - name: Check translations and new UI text
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+        run: |
+          base="$BASE_REF"
+          if ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+            base="$(git rev-list --max-parents=0 HEAD | head -1)"
+          fi
+          python3 scripts/check_translation_parity.py --strict --base-ref "$base" --report-json build/i18n-coverage.json --review-csv build/i18n-review.csv
+          python3 scripts/check_hardcoded_ui_text.py --base-ref "$base"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: android-localization-review
+          path: build/i18n-*.*
+          if-no-files-found: ignore

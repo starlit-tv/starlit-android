@@ -10,9 +10,9 @@ actual object AppUpdaterPlatform {
     actual val installsUpdatesInApp: Boolean = true
 
     actual val releaseSource: AppUpdateReleaseSource = AppUpdateReleaseSource(
-        owner = "Beelzebub2",
-        repo = "starlit",
-        fallbackRepositories = listOf("starlit", "nuvio-native"),
+        owner = "starlit-tv",
+        repo = "starlit-mobile",
+        fallbackRepositories = emptyList(),
         userAgent = "Starlit-Android",
     )
 
