@@ -7,6 +7,7 @@ Nuvio release.
 - [Mobile releases](https://github.com/starlit-tv/starlit-mobile/releases)
 - [Android build and installation](docs/ANDROID.md)
 - [iOS build and packaging](docs/IOS.md)
+- [Episode skip detection](docs/SKIP-DETECTION.md)
 - [Release notes](docs/RELEASE-NOTES.md)
 - [Tracking provider configuration](docs/TRACKING-PROVIDERS.md)
 - [Localization](docs/LOCALIZATION.md)
