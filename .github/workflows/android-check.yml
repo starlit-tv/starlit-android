@@ -11,6 +11,7 @@ on:
       - 'gradlew*'
       - '.github/workflows/android-check.yml'
       - '.github/workflows/android-release.yml'
+      - '.github/workflows/android-build-sign.yml'
   push:
     branches: [Dev]
   workflow_dispatch:
