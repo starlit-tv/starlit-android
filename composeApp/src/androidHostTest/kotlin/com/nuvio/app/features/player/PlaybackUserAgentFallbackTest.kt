@@ -1,5 +1,6 @@
 package com.nuvio.app.features.player
 
+import android.app.Application
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
 import okhttp3.Request
@@ -7,10 +8,15 @@ import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], application = Application::class)
 class PlaybackUserAgentFallbackTest {
     private val browser = PlayerPlaybackNetworking.DEFAULT_USER_AGENT
     private val fallback = PlaybackUserAgentFallbackInterceptor.FALLBACK_USER_AGENT
@@ -37,7 +43,7 @@ class PlaybackUserAgentFallbackTest {
             assertEquals(403, execute(client, "https://failure.example/video"))
         }
         assertEquals(
-            listOf(browser, fallback, browser, fallback, browser, fallback,
+            listOf<String?>(browser, fallback, browser, fallback, browser, fallback,
                 fallback, fallback, browser, fallback),
             seen,
         )
@@ -62,7 +68,7 @@ class PlaybackUserAgentFallbackTest {
         assertEquals(200, execute(client, "https://a.example/video"))
         assertEquals(200, execute(client, "https://a.example/video"))
         assertEquals(
-            listOf(browser, fallback, browser, fallback, browser, fallback, fallback, browser, browser),
+            listOf<String?>(browser, fallback, browser, fallback, browser, fallback, fallback, browser, browser),
             seen,
         )
     }
@@ -79,7 +85,7 @@ class PlaybackUserAgentFallbackTest {
             }.build()
         assertEquals(404, execute(client, "https://a.example/missing"))
         assertEquals(403, execute(client, "https://a.example/video", "CustomPlayer/1"))
-        assertEquals(listOf(browser, "CustomPlayer/1"), seen)
+        assertEquals(listOf<String?>(browser, "CustomPlayer/1"), seen)
     }
 
     @Test
