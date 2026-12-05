@@ -6,6 +6,7 @@
 - Preserve the existing Android package identity and signing certificate to support in-place upgrades.
 - Keep Full and Play Store distributions, account synchronization, profiles, downloads and existing translations.
 - Consolidate the existing iOS source and native build tooling in the mobile repository.
+- Android playback and downloads use the pinned Starlit Engine, including the verified read, cache and piece-scheduling improvements. Preserve existing P2P settings and storage paths; iOS engine integration is unchanged.
 
 ## Starlit 1.34.0
 
